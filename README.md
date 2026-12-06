@@ -29,7 +29,7 @@ The first run needs internet (three.js and MediaPipe load from a CDN). A webcam 
 | `js/npcs.js`, `quest.js` | People in the garden and their dialogue (nod to talk, shake to leave) |
 | `js/pavilion.js` | Act III: the ritual, the 301st piece, certificate, drawings, shape sliders |
 | `js/mainline.js`, `toolbar.js`, `english.js` | Three-chapter bar, toolbar, English interface |
-| `face_collection/` | `scrape_fer2013.py` scrapes a balanced sample of other people's facial expressions from the public FER-2013 dataset; `analyse_face.py` maps the 7 emotions onto the site's smile / frown / surprise and draws a contact sheet |
+| `face_collection/` | `scrape_fer2013.py` scrapes 200 of other people's facial expressions (PNG, 50 per site mood) from the public FER-2013 dataset; `analyse_face.py` maps the 7 emotions onto the site's smile / frown / surprise and draws a contact sheet |
 | `sound_collection/` | `scrape_esc50.py` scrapes weather sounds (rain, wind, thunderstorm, water drops, sea waves) from the public ESC-50 dataset; `analyse_sound.py` measures loudness, brightness, frequency bands and burstiness per weather |
 
 The collection scripts write into `data/face_data/` and `data/sound_data/` (not included in this repository).
