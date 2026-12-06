@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bauhaus Garden · after Scarpa's Brion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="cursor"><i></i><span></span></div>
+
+<header id="brand">
+  <div class="kicker">AFTER CARLO SCARPA · AGED BY LONDON WEATHER</div>
+  <h1>The Bauhaus <em>Garden</em></h1>
+  <div id="where">Bay A · Prelude</div>
+</header>
+
+<aside id="guide">
+  <small id="bayHint">Skip the entrance · choose a bay</small>
+  <div class="halls" id="halls"></div>
+  <div class="sq"><input id="sq" placeholder="Search · e.g. rusty steel chair, soft red, curved wood…" autocomplete="off"><div id="sqState">Search</div><ol id="sqRes"></ol></div>
+  <div class="cats" id="cats"></div>
+  <div class="cats ages" id="ages"></div>
+  <input id="q" placeholder="Search name / designer / year…" autocomplete="off">
+  <div id="count"></div>
+  <ol id="list"></ol>
+</aside>
+
+<section id="card" hidden>
+  <button class="x" id="cardClose">×</button>
+  <div class="ccol c1">
+  <div class="cid" id="cId"></div>
+  <h2 id="cName"></h2>
+  <div class="by" id="cBy"></div>
+  <dl id="cMeta"></dl>
+  </div>
+  <div class="ccol c2">
+  <p class="hl" id="cHl"></p>
+  <div class="status" id="cStatus"></div>
+  <div class="btns">
+    <button id="bGrab" class="primary">Pick up &amp; move</button>
+    <button id="bReset" title="Back to the exact spot and angle it started at">↺ Reset its position</button>
+    <button id="bScanOne">⌖ Scan this piece (C)</button>
+    <button id="bStates">◇ All its states (V)</button>
+  </div>
+  <div class="btns">
+    <label class="file">Replace with my 3D model (.glb)<input type="file" id="fGlb" accept=".glb,model/gltf-binary"></label>
+    <button id="bRestore" hidden>Restore generated model</button>
+  </div>
+  </div>
+  <div class="ccol c3" id="cAge"></div>
+</section>
+
+<section id="cam">
+  <div class="vwrap"><video id="video" playsinline muted></video><canvas id="overlay"></canvas>
+    <div id="nod"><b></b></div>
+  </div>
+  <div class="row"><button id="bCam" class="primary">Start camera · hand gestures</button></div>
+  <div class="row"><button id="bMood">☺ Mood growth: off</button></div>
+  <div id="moodTag" hidden></div>
+  <div id="gstate">Right hand: hold a pinch = pick up · move hand = carry · turn wrist = rotate · <b>hold a pinch again = place</b> (the hand then pauses)</div><div id="gstate2"><b>LEFT hand</b> ☝ point at a piece &amp; hold = choose it · then ✋ rain · ✊ sun · ✌ snow · 👋 fog · <b>RIGHT hand</b> ☝ point at a person &amp; hold = talk · 🤏 pinch = move a piece · <b>face</b> = growth &amp; form</div>
+</section>
+
+<footer id="hint">
+  <span>Drag = turn head</span><span>Shift-drag = orbit</span><span>Scroll = walk</span><span>Right-drag = slide</span><span>Double-click floor = go there</span><span>WASD = walk</span><span>Click = view</span><span>Drag a selected piece = move</span><span>Space / pinch = place</span><span>Q / E = up / down</span><span>Esc = cancel</span>
+  <span class="right"><button id="bClrScan" class="solidOnly" title="Remove every scan point cloud from the solid pieces (the Scan Archive is kept)">✕ Clear scans</button><button id="bClrGrow" class="solidOnly" title="Remove everything visitors added with their hands and faces; London’s real weather stays">✕ Clear visitor changes</button><button id="bOver" class="solidOnly" aria-pressed="false" title="Bird’s-eye view · Q up, E down · Shift for faster flight">Overview</button><button id="bHelp">? Guide</button><button id="bScan">Scan view</button><button id="bArch">Scan Archive <b id="archN">0</b></button><button id="bScanExp">Site → Blender</button><button id="bMusic">♪ Music</button></span>
+</footer>
+<section id="wx">
+  <div class="now"><b id="wxIcon">☁</b><div class="txt"><div id="wxTxt">Reading the weather…</div><small id="wxSub"></small></div><button id="wxMore" title="Fast-forward · heat map · restore">⋯</button></div>
+  <div class="modes" id="wxModes" style="grid-template-columns: repeat(9, minmax(0, 1fr))">
+    <button data-m="live" class="on" title="Live London weather"><i>◉</i><span>Live</span></button><button data-m="clear" title="Sun"><i>☀</i><span>Sun</span></button><button data-m="cloudy" title="Partly cloudy"><i>⛅</i><span>Partly</span></button><button data-m="overcast" title="Overcast"><i>☁</i><span>Cloud</span></button><button data-m="fog" title="Fog"><i>〰</i><span>Fog</span></button><button data-m="rain" title="Rain"><i>☂</i><span>Rain</span></button><button data-m="snow" title="Snow"><i>❄</i><span>Snow</span></button><button data-m="thunder" title="Storm"><i>ϟ</i><span>Storm</span></button><button data-m="night" title="Night"><i>☾</i><span>Night</span></button>
+  </div>
+  <div class="more" id="wxMorePanel" hidden>
+    <div class="tl"><span>Fast-forward</span><input type="range" id="wxDays" min="0" max="365" value="0"><span id="wxDaysTxt">Now</span></div>
+    <div class="acts"><button id="bHeat">Heat map (H)</button><small id="wxJar"></small></div>
+    <small id="wxLog"></small>
+  </div>
+</section>
+<section id="help" hidden>
+  <div class="hbox">
+    <header>
+      <div><div class="kicker">VISITOR GUIDE</div><h2>How to use the <em>Garden</em></h2></div>
+      <div class="htabs"><button data-l="en" class="on">EN</button><button data-l="zh">中文</button><button class="x" id="helpClose">×</button></div>
+    </header>
+
+    <div class="hlang" data-l="en">
+      <p class="lead">Carlo Scarpa's Brion tomb (San Vito d'Altivole, 1969–78) at real scale, holding 300 pieces of Bauhaus and modern furniture along its route: the old cemetery (A, B), the east wing with the pool and pavilion (C), the north wing with the arcosolium and chapel (D), the fields beyond the wall (E). The pieces age with the real London weather since 1 June 2026: rain grows moss and rust, sun fades and yellows, leaks rot wood. The ageing is saved and keeps accumulating.</p>
+      <div class="hgrid" style="margin-bottom:10px"><div><h3>The route · five zones</h3><table>
+          <tr><td><b>A · B</b></td><td>the old village cemetery: pieces stand on the graves either side of the avenue of willows, from the gate to the propylaeum</td></tr>
+          <tr><td><b>C</b></td><td>east wing: the twin circles, the covered walk and the glass door that sinks into the water, the pool and meditation pavilion, the water channel</td></tr>
+          <tr><td><b>D</b></td><td>north wing: the arcosolium in its sunken circle, the family tombs, the chapel in its moat, the maple grove</td></tr>
+          <tr><td><b>E</b></td><td>through the funeral gate: the Legacy garden — a water axis, six open pavilions and a twin-circle window towards the hills</td></tr>
+          <tr><td>A–E buttons</td><td>walk to that zone · <kbd>Overview</kbd> shows the whole plan</td></tr></table></div>
+        <div><h3>Time and weather</h3><table>
+          <tr><td><kbd>V</kbd> / ◇ All its states</td><td>the selected piece fanned out from new to 100 years, with NOW (what London's weather has done to it) in between</td></tr>
+          <tr><td>Rain</td><td>surfaces darken, puddles form, the water ripples; it dries slowly afterwards. Sheltered pieces (pavilions, arch, chapel) age slower, pieces by the water faster</td></tr>
+          <tr><td>Snow · fog · night</td><td>snow settles on every top surface · mist over the fields · stars, the chapel lit, path lights glowing</td></tr>
+          <tr><td>Live</td><td>sky, light and ageing follow the real London weather; the sky photos are CC0 from Poly Haven</td></tr></table></div></div>
+      <div class="hgrid">
+        <div><h3>Moving around</h3><table>
+          <tr><td><kbd>W A S D</kbd> / arrows</td><td>walk (hold <kbd>Shift</kbd> to run)</td></tr>
+          <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>camera up / down (<kbd>Shift</kbd> = faster)</td></tr>
+          <tr><td>Drag</td><td>turn your head (stays in place)</td></tr>
+          <tr><td><kbd>Shift</kbd> + drag</td><td>orbit around what you are looking at</td></tr>
+          <tr><td>Scroll</td><td>walk forward / back</td></tr>
+          <tr><td>Right-drag</td><td>slide sideways</td></tr>
+          <tr><td>Double-click floor</td><td>fly there</td></tr>
+          <tr><td>Overview</td><td>bird's-eye plan; click to land</td></tr>
+        </table></div>
+        <div><h3>Looking at a piece</h3><table>
+          <tr><td>Click a piece</td><td>open its card: designer, year, material, ageing bars</td></tr>
+          <tr><td>List on the left</td><td>filter by bay A–E, category or search, click to fly to it</td></tr>
+          <tr><td>Replace with .glb</td><td>swap in your own 3D model from the card</td></tr>
+          <tr><td>Click a person</td><td>talk to the people in the garden — click "Next" for more</td></tr>
+        </table></div>
+        <div><h3>Moving a piece</h3><table>
+          <tr><td>Pick up &amp; move</td><td>from the card, or drag a selected piece</td></tr>
+          <tr><td><kbd>Q</kbd> / <kbd>E</kbd> while holding</td><td>rotate the piece</td></tr>
+          <tr><td><kbd>Space</kbd> / pinch again</td><td>place it</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>cancel, return it</td></tr>
+          <tr><td>Return to its place</td><td>reset its position</td></tr>
+        </table><p class="note">A carried piece dissolves into a particle stream and reassembles where you put it.</p></div>
+        <div><h3>Camera: hand gestures</h3><table>
+          <tr><td>Start camera</td><td>allow webcam access (bottom right)</td></tr>
+          <tr><td>Pinch (thumb + index)</td><td>pick up the piece under your hand</td></tr>
+          <tr><td>Move hand</td><td>carry it</td></tr>
+          <tr><td>Turn wrist</td><td>rotate it</td></tr>
+          <tr><td>Pinch again</td><td>place it</td></tr>
+          <tr><td>Open palm at the gate</td><td>hold it about 1 s (push to open faster) · or hold <kbd>O</kbd></td></tr>
+          <tr><td>Left hand (piece selected)</td><td>✋ rain (held 6 s: storm) · ✊ sun · ✌ snow · 👋 sway = fog — only on that piece: rust, mould, fading, cracks</td></tr>
+          <tr><td>Face (piece selected)</td><td>frown = vines, moss &amp; mushrooms grow · surprise = a surge · smile = they wither back</td></tr>
+        </table></div>
+        <div><h3>Weather &amp; ageing</h3><table>
+          <tr><td>Live</td><td>today's real London weather (Open-Meteo)</td></tr>
+          <tr><td>Keys 1–5 · 0</td><td>sky only: rain · sun · snow · fog · night · back to live</td></tr>
+          <tr><td>Fast-forward</td><td>preview up to a year more ageing (not saved)</td></tr>
+          <tr><td>Heat map (<kbd>H</kbd>)</td><td>wet / sunny zones of the garden</td></tr>
+        </table><p class="note">Pieces near roof leaks get wetter and age faster; vines, ferns and mushrooms grow on the worst.</p></div>
+        <div><h3>Sound</h3><table>
+          <tr><td>♪ Music · Quality</td><td>ambient sound · lower quality on slow computers</td></tr>
+        </table></div>
+      </div>
+      <p class="foot">Start: double-click <code>start.command</code>, keep its Terminal window open, then open <code>http://localhost:8010</code>. Press <kbd>?</kbd> to show this guide again.</p>
+    </div>
+
+    <div class="hlang" data-l="zh" hidden>
+      <p class="lead">按真实尺寸重建的卡洛·斯卡帕布里昂墓园（圣维托达尔蒂沃莱，1969–78），300 件包豪斯与现代家具沿参观路线摆放。展品从 2026 年 6 月 1 日起随伦敦的真实天气持续老化：雨让它们长苔、生锈，阳光让它们褪色、发黄，老化会保存并不断累积。</p>
+      <div class="hgrid" style="margin-bottom:10px"><div><h3>参观路线 · 五个区</h3><table>
+          <tr><td><b>A · B</b></td><td>旧村镇墓园：家具放在垂柳大道两侧的坟位上，从墓园大门一直到门廊</td></tr>
+          <tr><td><b>C</b></td><td>东翼：双圆窗、有顶廊道和会沉入水中的玻璃门、水池与冥想亭、水渠</td></tr>
+          <tr><td><b>D</b></td><td>北翼：下沉圆坪中的拱形墓、家族墓、护城河中的小教堂、红枫林</td></tr>
+          <tr><td><b>E</b></td><td>出送葬门：遗产花园——中轴水渠、六座开放小亭、尽头望向远山的双圆窗</td></tr>
+          <tr><td>A–E 按钮</td><td>走到该区 · <kbd>Overview</kbd> 俯瞰全场</td></tr></table></div>
+        <div><h3>时间与天气</h3><table>
+          <tr><td><kbd>V</kbd> / ◇ All its states</td><td>选中的家具从全新到 100 年扇形展开，中间的 NOW 是伦敦天气把它变成的样子</td></tr>
+          <tr><td>下雨</td><td>地面变暗、积水、水面起涟漪，雨停后慢慢变干；亭子、拱下、教堂里的家具老化慢，水边的快</td></tr>
+          <tr><td>下雪 · 雾 · 夜</td><td>朝上的面积雪 · 田野起雾 · 星空、教堂亮灯、路灯发光</td></tr>
+          <tr><td>Live</td><td>天空、光线和老化跟随伦敦实时天气；天空照片来自 Poly Haven（CC0）</td></tr></table></div></div>
+      <div class="hgrid">
+        <div><h3>行走与视角</h3><table>
+          <tr><td><kbd>W A S D</kbd> / 方向键</td><td>行走（按住 <kbd>Shift</kbd> 跑）</td></tr>
+          <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>视角上升 / 下降（<kbd>Shift</kbd> 更快）</td></tr>
+          <tr><td>拖动鼠标</td><td>原地转头环顾</td></tr>
+          <tr><td><kbd>Shift</kbd> + 拖动</td><td>围绕正在看的东西旋转</td></tr>
+          <tr><td>滚轮</td><td>前进 / 后退</td></tr>
+          <tr><td>右键拖动</td><td>左右平移</td></tr>
+          <tr><td>双击地面</td><td>飞到那里</td></tr>
+          <tr><td>Overview</td><td>俯视全景，点一下落地</td></tr>
+        </table></div>
+        <div><h3>查看展品</h3><table>
+          <tr><td>点击展品</td><td>打开卡片：设计师、年份、材料、老化条</td></tr>
+          <tr><td>左侧列表</td><td>按展区 A–E、类别筛选或搜索，点击飞过去</td></tr>
+          <tr><td>Replace with .glb</td><td>在卡片里换成你自己的 3D 模型</td></tr>
+          <tr><td>点击温室里的人</td><td>和他们对话，点 "Next" 继续聊</td></tr>
+        </table></div>
+        <div><h3>移动展品</h3><table>
+          <tr><td>Pick up &amp; move</td><td>卡片里的按钮，或拖动已选中的展品</td></tr>
+          <tr><td>拿着时 <kbd>Q</kbd> / <kbd>E</kbd></td><td>旋转展品</td></tr>
+          <tr><td><kbd>Space</kbd> / 再捏合一次</td><td>放下</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>取消，放回原处</td></tr>
+          <tr><td>Return to its place</td><td>恢复原位</td></tr>
+        </table><p class="note">被搬运的展品会散成粒子流，放下后重新聚合。</p></div>
+        <div><h3>摄像头：手势</h3><table>
+          <tr><td>Start camera</td><td>允许使用摄像头（右下角）</td></tr>
+          <tr><td>捏合（拇指 + 食指）</td><td>拿起手下的展品</td></tr>
+          <tr><td>移动手</td><td>搬运</td></tr>
+          <tr><td>转动手腕</td><td>旋转</td></tr>
+          <tr><td>再捏合一次</td><td>放下</td></tr>
+          <tr><td>在门前张开手掌</td><td>保持约 1 秒（往前推更快）· 或按住 <kbd>O</kbd></td></tr>
+          <tr><td>左手（先选中一件）</td><td>✋ 雨（举 6 秒变暴雨）· ✊ 晴 · ✌ 雪 · 👋 摆手 = 雾 —— 只作用在这件上：锈、霉、褪色、开裂</td></tr>
+          <tr><td>表情（先选中一件）</td><td>皱眉 = 长藤蔓、苔藓、蘑菇 · 惊讶 = 猛长一下 · 笑 = 枯萎缩回</td></tr>
+        </table></div>
+        <div><h3>天气与老化</h3><table>
+          <tr><td>Live</td><td>今天伦敦的真实天气（Open-Meteo）</td></tr>
+          <tr><td>数字键 1–5 · 0</td><td>只改天空：雨 · 晴 · 雪 · 雾 · 夜 · 回到实时</td></tr>
+          <tr><td>Fast-forward</td><td>预览未来最多一年的老化（不保存）</td></tr>
+          <tr><td>Heat map（<kbd>H</kbd>）</td><td>温室里潮湿 / 日晒的区域</td></tr>
+        </table><p class="note">靠近屋顶漏水处的展品更潮、老得更快，最严重的会长出藤蔓、蕨类和蘑菇。</p></div>
+        <div><h3>声音</h3><table>
+          <tr><td>♪ Music · Quality</td><td>环境音乐 · 电脑慢时降低画质</td></tr>
+        </table></div>
+      </div>
+      <p class="foot">启动：双击 <code>start.command</code>，保持终端窗口开着，再打开 <code>http://localhost:8010</code>。按 <kbd>?</kbd> 可以随时再打开这份说明。</p>
+    </div>
+  </div>
+</section>
+
+<section id="talk" hidden>
+  <div class="who"><i></i><b id="talkName"></b><span id="talkRole"></span></div>
+  <p id="talkText"></p>
+  <div class="acts"><button id="talkAsk" hidden>🧭 Ask the way</button><button id="talkBye">Bye</button><button id="talkNext" class="primary">Next ▸</button></div>
+</section>
+<section id="quest" hidden></section>
+<div id="qArrow" hidden><i>▲</i><span></span></div>
+<div id="scanTip" hidden></div>
+<section id="scanHud" hidden>
+  <div class="row1"><b id="shState">SCANNING</b><button class="x" id="shClose">×</button></div>
+  <div id="shName"></div><div id="shBy"></div>
+  <div id="shInfo"></div>
+  <div id="shBar"><i></i></div><div id="shPts"></div>
+  <div id="shActs" hidden><button id="shBlender">⇢ Blender (MCP)</button><button id="shExport">Export this scan (.ply)</button><button id="shRescan">Scan again</button><button id="shOnly">Points only</button></div>
+</section>
+<section id="diary" hidden>
+  <header><div><div class="k">THE DIARY OF</div><h3 id="dyName"></h3><div id="dyMeta"></div></div><button class="x" id="dyClose">×</button></header>
+  <div id="dyBody"></div>
+  <footer><span id="dyBy"></span><div class="tools"><span id="dyLang"><button data-l="en">EN</button><button data-l="zh">中文</button></span><button id="dyAI" hidden>✦ Local AI</button><button id="dyCopy">Save .txt</button></div></footer>
+</section>
+<section id="archive" hidden>
+  <header><div><div class="k">SCAN ARCHIVE</div><h3>Every piece you have laser-scanned</h3></div>
+    <div class="tools"><select id="arSort"><option value="new">Newest first</option><option value="id">By number</option><option value="age">Most weathered</option><option value="pts">Most points</option></select><button id="arCsv">Export CSV</button><button class="x" id="arClose">×</button></div></header>
+  <div id="arStats"></div>
+  <div id="arGrid"></div>
+</section>
+<div id="loading"><div class="bar"><i></i></div><span>Arranging the garden…</span></div>
+<div id="toast"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
